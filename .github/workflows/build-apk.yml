@@ -21,15 +21,21 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Install Android SDK
         run: |
-          sdkmanager 'platforms;android-37.0' 'build-tools;34.0.0'
+          sdk="$RUNNER_TEMP/android-sdk"
+          mkdir -p "$sdk/platforms" "$sdk/build-tools"
+          curl --fail --silent --show-error --location --retry 3 \
+            https://dl.google.com/android/repository/platform-37.0_r02.zip -o "$RUNNER_TEMP/platform.zip"
+          echo "ed8ebf7f8822a4de5686d427f237d2fa30ff7410  $RUNNER_TEMP/platform.zip" | sha1sum -c
+          unzip -q "$RUNNER_TEMP/platform.zip" -d "$sdk/platforms"
           # AGP 8.5 resolves integer platform IDs. Keep the API 37.0 SDK contents.
-          platform="$ANDROID_HOME/platforms/android-37.0"
-          legacy_platform="$ANDROID_HOME/platforms/android-37"
-          if [ ! -d "$legacy_platform" ]; then
-            mv "$platform" "$legacy_platform"
-            sed -i 's/^AndroidVersion.ApiLevel=37\.0$/AndroidVersion.ApiLevel=37/' "$legacy_platform/source.properties"
-            sed -i 's/platforms;android-37\.0/platforms;android-37/g; s|<api-level>37\.0</api-level>|<api-level>37</api-level>|g' "$legacy_platform/package.xml"
-          fi
+          mv "$sdk/platforms/android-37.0" "$sdk/platforms/android-37"
+          sed -i 's/^AndroidVersion.ApiLevel=37\.0$/AndroidVersion.ApiLevel=37/' "$sdk/platforms/android-37/source.properties"
+          curl --fail --silent --show-error --location --retry 3 \
+            https://dl.google.com/android/repository/build-tools_r34-linux.zip -o "$RUNNER_TEMP/build-tools.zip"
+          unzip -q "$RUNNER_TEMP/build-tools.zip" -d "$sdk/build-tools"
+          mv "$sdk/build-tools/android-14" "$sdk/build-tools/34.0.0"
+          echo "ANDROID_HOME=$sdk" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$sdk" >> "$GITHUB_ENV"
       - name: Check architecture boundaries
         run: bash scripts/verify-architecture.sh
       - name: Build signed release APK
