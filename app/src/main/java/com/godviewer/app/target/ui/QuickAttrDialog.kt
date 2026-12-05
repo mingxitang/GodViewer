@@ -22,7 +22,7 @@ import com.godviewer.app.target.hook.ModuleRes.moduleRes
 import com.godviewer.app.target.rule.ViewRuleManager
 
 /**
- * 精简编辑弹窗：只展示元素名称、元素图标和 隐藏/高级/取消。
+ * 精简编辑弹窗：展示元素预览，并可直接隐藏、选父控件或进入高级编辑。
  *
  * 点击"高级"后通过 [editorFactory] 进入完整的 [BaseAttrDialog] 编辑界面
  * （尺寸/边距/内边距/父控件/子控件/全局开关等都在那边）。
@@ -36,15 +36,13 @@ class QuickAttrDialog(
 
     private val binding by lazy {
         LayoutQuickAttrDialogBinding.bind(
-            ModuleDialogUi.inflate(context, R.layout.layout_quick_attr_dialog)
+            ModuleDialogUi.inflateEditorContent(context, R.layout.layout_quick_attr_dialog)
         )
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
-        // 注入布局不得引用模块 @drawable（LayoutInflater 用目标 Context inflate，
-        // @drawable 会拿模块 ID 撞目标资源表直接崩）：缩略图底框改代码注入
         binding.previewImage.background = moduleRes.getDrawable(R.drawable.bg_thumb_frame, null)
         setupText()
         setupButtons()
@@ -99,6 +97,7 @@ class QuickAttrDialog(
         binding.undoButton.text = SpannableString(moduleRes.getText(R.string.undo))
         binding.hideButton.text = SpannableString(moduleRes.getText(R.string.hide))
         binding.advancedButton.text = SpannableString(moduleRes.getText(R.string.advanced))
+        binding.selectParentButton.text = moduleRes.getText(R.string.select_parent)
         binding.cancelButton.text = SpannableString(moduleRes.getText(R.string.cancel))
         binding.exitEditModeButton.text =
             SpannableString(moduleRes.getText(R.string.exit_edit_mode))
@@ -135,6 +134,15 @@ class QuickAttrDialog(
                 runCatching { next.show() }
                     .onFailure { GvLog.e(TAG, "open advanced editor failed", it) }
             }
+        }
+        binding.selectParentButton.setOnClickListener {
+            AttrDialogHierarchy.openPicker(
+                anchor = itemView,
+                dismissCurrent = { dismiss() },
+                titleRes = R.string.select_parent,
+                candidates = AttrDialogHierarchy.findAncestors(itemView),
+                onBack = { show() },
+            )
         }
         binding.hideButton.setOnClickListener {
             hideAndDismiss()
