@@ -1,5 +1,6 @@
 package com.godviewer.app.target.ui
 
+import com.godviewer.app.shared.CouiSurface
 import android.app.AlertDialog
 import android.content.Context
 import android.os.Bundle
@@ -7,7 +8,7 @@ import android.text.SpannableString
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.view.isVisible
-import com.godviewer.app.IGNORE_HOOK
+import com.godviewer.app.shared.IGNORE_HOOK
 import com.godviewer.app.R
 import com.godviewer.app.shared.model.ViewAttrSnapshot
 import com.godviewer.app.shared.model.ViewRule
@@ -39,7 +40,7 @@ class RuleDetailDialog(context: Context, private val rule: ViewRule) :
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
         // 注入布局不得引用模块 @drawable：缩略图底框代码注入
-        binding.detailThumb.background = moduleRes.getDrawable(R.drawable.bg_thumb_frame, null)
+        binding.detailThumb.background = CouiSurface(android.graphics.Color.TRANSPARENT, 16f * context.resources.displayMetrics.density)
         val hidden = rule.changedVisibility && rule.modified.visibility == View.GONE
         val prefix = if (hidden) moduleRes.getString(R.string.hidden_status) + " · " else ""
         setTitle(prefix + rule.viewClass.substringAfterLast('.'))

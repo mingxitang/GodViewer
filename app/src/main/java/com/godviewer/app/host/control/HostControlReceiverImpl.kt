@@ -17,7 +17,7 @@ import com.godviewer.app.shared.diag.DiagReportProtocol
 /**
  * Host-side control receiver:
  * - target foreground / edit-state reports
- * - notification body / actions（开启仅在未开时下发；已开只刷新通知）
+ * - notification body / actions（按目标回报状态切换开启和关闭）
  * - target **full debug ring** + crash dump（best-effort，供设置页复制）
  */
 open class HostControlReceiverImpl : BroadcastReceiver() {
@@ -109,22 +109,22 @@ open class HostControlReceiverImpl : BroadcastReceiver() {
                 GvLog.d(TAG, "foreground pkg=$pkg edit=$editEnabled")
             }
 
-            HostControlNotifier.ACTION_ENABLE -> {
-                // 与目标通知点击一致：未开 → 开启；已开 → 不操作，只刷新文案
+            HostControlNotifier.ACTION_ENABLE, HostControlNotifier.ACTION_DISABLE -> {
                 val target = HostControlBridge.currentTarget(app)
-                if (target == null) {
-                    Toast.makeText(app, R.string.host_control_no_target, Toast.LENGTH_SHORT).show()
+                val expected = intent.getStringExtra(HostControlBridge.EXTRA_PACKAGE)
+                if (target == null || (expected != null && expected != target.packageName)) {
                     HostControlNotifier.refresh(app)
                     return
                 }
-                // 宿主缓存的 editEnabled 可能过期（目标进程被杀后未回报），
-                // 一律下发：目标端 setEnabled(true) 幂等，已开则只刷新
-                val ok = HostControlBridge.dispatchToTarget(app, HostControlBridge.ACTION_ENABLE_EDIT)
-                GvLog.i(TAG, "enable click: dispatch open edit pkg=${target.packageName} ok=$ok")
-                if (!ok) {
+                // Send a desired state, so two taps on the same notification are idempotent.
+                val command = if (action == HostControlNotifier.ACTION_DISABLE) {
+                    HostControlBridge.ACTION_DISABLE_EDIT
+                } else HostControlBridge.ACTION_ENABLE_EDIT
+                if (!HostControlBridge.dispatchToPackage(app, target.packageName, command)) {
                     Toast.makeText(app, R.string.host_control_no_target, Toast.LENGTH_SHORT).show()
+                    HostControlNotifier.refresh(app)
                 }
-                HostControlNotifier.refresh(app)
+                // ACTION_TARGET_FOREGROUND updates the notification after the target confirms.
             }
 
             HostControlNotifier.ACTION_UNDO,

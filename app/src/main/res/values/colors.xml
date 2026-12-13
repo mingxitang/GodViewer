@@ -1,32 +1,32 @@
 <resources>
-    <color name="md_theme_light_primary">#6750A4</color>
+    <color name="md_theme_light_primary">@color/home_accent</color>
     <color name="md_theme_light_onPrimary">#FFFFFF</color>
-    <color name="md_theme_light_primaryContainer">#EADDFF</color>
-    <color name="md_theme_light_onPrimaryContainer">#21005D</color>
-    <color name="md_theme_light_secondary">#625B71</color>
+    <color name="md_theme_light_primaryContainer">#260080FF</color>
+    <color name="md_theme_light_onPrimaryContainer">@color/home_title_text</color>
+    <color name="md_theme_light_secondary">@color/home_accent</color>
     <color name="md_theme_light_onSecondary">#FFFFFF</color>
-    <color name="md_theme_light_secondaryContainer">#E8DEF8</color>
-    <color name="md_theme_light_onSecondaryContainer">#1D192B</color>
-    <color name="md_theme_light_tertiary">#7D5260</color>
+    <color name="md_theme_light_secondaryContainer">@color/home_link_chip_background</color>
+    <color name="md_theme_light_onSecondaryContainer">@color/home_title_text</color>
+    <color name="md_theme_light_tertiary">#5C93E5</color>
     <color name="md_theme_light_onTertiary">#FFFFFF</color>
-    <color name="md_theme_light_tertiaryContainer">#FFD8E4</color>
-    <color name="md_theme_light_onTertiaryContainer">#31111D</color>
-    <color name="md_theme_light_error">#B3261E</color>
-    <color name="md_theme_light_errorContainer">#F9DEDC</color>
+    <color name="md_theme_light_tertiaryContainer">#CEE5EB</color>
+    <color name="md_theme_light_onTertiaryContainer">@color/home_title_text</color>
+    <color name="md_theme_light_error">#DB382C</color>
+    <color name="md_theme_light_errorContainer">#EEDADC</color>
     <color name="md_theme_light_onError">#FFFFFF</color>
-    <color name="md_theme_light_onErrorContainer">#410E0B</color>
-    <color name="md_theme_light_background">#FFFBFE</color>
-    <color name="md_theme_light_onBackground">#1C1B1F</color>
-    <color name="md_theme_light_surface">#FFFBFE</color>
-    <color name="md_theme_light_onSurface">#1C1B1F</color>
-    <color name="md_theme_light_surfaceVariant">#E7E0EC</color>
-    <color name="md_theme_light_onSurfaceVariant">#49454F</color>
-    <color name="md_theme_light_outline">#79747E</color>
-    <color name="md_theme_light_inverseOnSurface">#F4EFF4</color>
-    <color name="md_theme_light_inverseSurface">#313033</color>
-    <color name="md_theme_light_inversePrimary">#D0BCFF</color>
+    <color name="md_theme_light_onErrorContainer">#951F16</color>
+    <color name="md_theme_light_background">@color/home_page_background</color>
+    <color name="md_theme_light_onBackground">@color/home_title_text</color>
+    <color name="md_theme_light_surface">@color/home_card_background</color>
+    <color name="md_theme_light_onSurface">@color/home_title_text</color>
+    <color name="md_theme_light_surfaceVariant">@color/home_surface_container_high</color>
+    <color name="md_theme_light_onSurfaceVariant">@color/home_subtitle_text</color>
+    <color name="md_theme_light_outline">#66000000</color>
+    <color name="md_theme_light_inverseOnSurface">#E6FFFFFF</color>
+    <color name="md_theme_light_inverseSurface">#1E1E1E</color>
+    <color name="md_theme_light_inversePrimary">#1A8CFF</color>
     <color name="md_theme_light_shadow">#000000</color>
-    <color name="md_theme_light_primaryInverse">#D0BCFF</color>
+    <color name="md_theme_light_primaryInverse">#1A8CFF</color>
     <color name="md_theme_dark_primary">#D0BCFF</color>
     <color name="md_theme_dark_onPrimary">#381E72</color>
     <color name="md_theme_dark_primaryContainer">#4F378B</color>
@@ -56,30 +56,29 @@
     <color name="md_theme_dark_shadow">#000000</color>
     <color name="md_theme_dark_primaryInverse">#6750A4</color>
 
-    <!-- Host home screen（新拟物试版：主表面 = 浅灰白单色 #EAEEF4，元素与背景同色系） -->
-    <color name="home_page_background">#EAEEF4</color>
-    <color name="home_card_background">#F5F6FA</color>
-    <color name="home_link_chip_background">#F2F4F8</color>
-    <color name="home_activated_card">#1565C0</color>
+    <!-- COUI 17 light palette, suqi8/coui 2a6ac547. See host/COUI-NOTICE.txt. -->
+    <color name="home_accent">#0080FF</color>
+    <color name="home_page_background">#F0F1F2</color>
+    <color name="home_card_background">#FFFFFF</color>
+    <color name="home_link_chip_background">#14000000</color>
+    <color name="home_activated_card">@color/home_accent</color>
     <color name="home_activated_on_card">#FFFFFF</color>
-    <color name="home_deactivated_card">#FFF3E0</color>
-    <color name="home_deactivated_on_card">#E65100</color>
-    <color name="home_title_text">#1C1B1F</color>
-    <color name="home_subtitle_text">#5F5E63</color>
-    <!-- 看板强调色：面板标题 / 统计数字 / 激活状态着色 -->
-    <color name="home_accent">#1565C0</color>
-    <!-- 看板容器框：新拟物要求与页面同色（面与背景无缝一体，靠阴影环分离） -->
-    <color name="home_surface_container_high">#EAEEF4</color>
-    <!-- 新拟物面板内的发丝分隔线（比底色略深；禁粗边框，仅 1dp） -->
-    <color name="home_neu_divider">#DCE0E8</color>
-    <color name="home_nav_bar_background">@android:color/transparent</color>
-    <!-- dock 选中底片：中性灰 80% 不透明，内容可隐约透出 -->
-    <color name="home_nav_item_selected_bg">#CCE9E9EC</color>
-    <color name="home_nav_item_unselected">#6B6B75</color>
-    <!-- 新拟物面板发丝线：比 #EAEEF4 底略深才可见（仅 1dp，禁粗边框） -->
-    <color name="home_divider">#DCE0E8</color>
+    <color name="home_deactivated_card">#FAE7D6</color>
+    <color name="home_deactivated_on_card">#984100</color>
+    <color name="home_title_text">#E6000000</color>
+    <color name="home_subtitle_text">#8A000000</color>
+    <color name="home_surface_container_high">#EBEBEB</color>
+    <color name="home_neu_divider">@color/home_divider</color>
+    <color name="home_nav_bar_background">#FAFAFA</color>
+    <color name="home_nav_item_selected_bg">@color/home_link_chip_background</color>
+    <color name="home_nav_item_unselected">@color/home_subtitle_text</color>
+    <color name="home_divider">#1F000000</color>
+    <color name="host_switch_off">#29000000</color>
+    <color name="host_switch_disabled_on">#4D0080FF</color>
+    <color name="host_switch_disabled_thumb">#8AFFFFFF</color>
+    <color name="host_focus_outline">#660080FF</color>
 
     <!-- Edit-mode selected view highlight (injected overlay) -->
-    <color name="edit_selection_stroke">#1565C0</color>
-    <color name="edit_selection_fill">#331565C0</color>
+    <color name="edit_selection_stroke">@color/home_accent</color>
+    <color name="edit_selection_fill">#290080FF</color>
 </resources>

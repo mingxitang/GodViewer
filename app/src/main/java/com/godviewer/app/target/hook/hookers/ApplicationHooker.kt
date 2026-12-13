@@ -13,6 +13,7 @@ import com.godviewer.app.shared.entry.PopupIntercept
 import com.godviewer.app.target.control.TargetControlReceiver
 import com.godviewer.app.target.diag.TargetCrashProbe
 import com.godviewer.app.target.flutter.FlutterRuleManager
+import com.godviewer.app.target.edit.ComponentSidebar
 import com.godviewer.app.target.edit.EditMode
 import com.godviewer.app.target.edit.EditModeNotification
 import com.godviewer.app.target.edit.EditModeTouchInterceptor
@@ -167,6 +168,7 @@ class ApplicationHooker : IHooker {
                 } else {
                     runCatching { SelectedViewHighlight.clear() }
                 }
+                ComponentSidebar.onResume(activity)
                 runCatching { EditModeNotification.refresh(app) }
                 runCatching {
                     HostControlBridge.reportForeground(
@@ -186,12 +188,15 @@ class ApplicationHooker : IHooker {
             }.onFailure { GvLog.e(TAG, "onActivityResumed failed", it) }
         }
 
-        override fun onActivityPaused(activity: Activity) {}
+        override fun onActivityPaused(activity: Activity) {
+            ComponentSidebar.onPause(activity)
+        }
         override fun onActivityStopped(activity: Activity) {
             startedActivities.updateAndGet { (it - 1).coerceAtLeast(0) }
         }
         override fun onActivitySaveInstanceState(activity: Activity, outState: Bundle) {}
         override fun onActivityDestroyed(activity: Activity) {
+            ComponentSidebar.onPause(activity)
             runCatching { SelectedViewHighlight.clearIfActivity(activity) }
         }
     }

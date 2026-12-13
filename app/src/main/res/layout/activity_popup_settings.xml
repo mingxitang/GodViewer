@@ -22,7 +22,7 @@
         android:layout_marginStart="12dp"
         android:layout_marginTop="12dp"
         android:layout_marginEnd="12dp"
-        android:background="@drawable/bg_neu_raised">
+        android:background="@drawable/bg_host_card">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -68,8 +68,9 @@
                     android:paddingBottom="12dp"
                     android:paddingStart="2dp"
                     android:paddingEnd="2dp"
-                    android:thumb="@drawable/bg_switch_thumb_flat"
-                    app:track="@drawable/bg_switch_track_flat"
+                    android:thumb="@drawable/bg_host_switch_thumb"
+                    app:switchMinWidth="44dp"
+                    app:track="@drawable/bg_host_switch_track"
                     app:thumbTint="@null"
                     app:trackTint="@null"
                     app:useMaterialThemeColors="false" />

@@ -17,7 +17,7 @@ import com.godviewer.app.shared.immutableFlag
 
 /**
  * 本体常驻控制通知（入口统一为本体通知，由首页开关控制是否发布）：
- * 点击通知体 /「开启」= 目标未开编辑则开启，已开则仅刷新状态（不跳转 GodViewer）；
+ * 通知体和首个按钮按前台目标回报的编辑状态提供开启或关闭。
  * 另有撤销、规则管理操作。
  *
  * 支持按应用单独关闭：规则管理页可把某个应用加入 `KEY_NOTIFY_DISABLED_PACKAGES`，
@@ -29,7 +29,7 @@ object HostControlNotifier {
     private const val CHANNEL_ID = "godviewer_host_control"
     private const val NOTIFICATION_ID = 41001
 
-    /** 点击通知体或「开启」：未开编辑则开启，已开则 no-op 刷新 */
+    const val ACTION_DISABLE = "com.godviewer.app.action.HOST_DISABLE_EDIT"
     const val ACTION_ENABLE = "com.godviewer.app.action.HOST_ENABLE_EDIT"
     const val ACTION_UNDO = "com.godviewer.app.action.HOST_UNDO"
     const val ACTION_MANAGE_RULES = "com.godviewer.app.action.HOST_MANAGE_RULES"
@@ -74,8 +74,8 @@ object HostControlNotifier {
                 app.getString(R.string.host_control_target_text, target.label, state)
             }
 
-            // 与目标通知一致：点通知体 = 开启/刷新编辑，不打开宿主 Activity
-            val enablePending = actionPending(app, ACTION_ENABLE, 1)
+            val editing = target?.editEnabled == true
+            val editPending = editAction(app, target)
             val undoPending = actionPending(app, ACTION_UNDO, 2)
             val managePending = actionPending(app, ACTION_MANAGE_RULES, 3)
 
@@ -84,15 +84,15 @@ object HostControlNotifier {
                 .setContentTitle(app.getString(R.string.host_control_notification_title))
                 .setContentText(contentText)
                 .setStyle(NotificationCompat.BigTextStyle().bigText(contentText))
-                .setContentIntent(enablePending)
+                .setContentIntent(editPending)
                 .setOngoing(true)
                 .setOnlyAlertOnce(true)
                 .setPriority(NotificationCompat.PRIORITY_LOW)
                 .setCategory(NotificationCompat.CATEGORY_SERVICE)
                 .addAction(
                     R.drawable.ic_action_edit_24,
-                    app.getString(R.string.edit_mode_enable),
-                    enablePending,
+                    app.getString(if (editing) R.string.edit_mode_disable else R.string.edit_mode_enable),
+                    editPending,
                 )
                 .addAction(
                     R.drawable.ic_action_undo_24,
@@ -120,9 +120,16 @@ object HostControlNotifier {
         }
     }
 
-    private fun actionPending(context: Context, action: String, requestCode: Int): PendingIntent {
+    internal fun editAction(context: Context, target: HostControlBridge.TargetState?): PendingIntent {
+        val editing = target?.editEnabled == true
+        return actionPending(context, if (editing) ACTION_DISABLE else ACTION_ENABLE,
+            if (editing) 4 else 1, target?.packageName)
+    }
+
+    private fun actionPending(context: Context, action: String, requestCode: Int, target: String? = null): PendingIntent {
         val intent = Intent(context, HostControlReceiver::class.java).apply {
             this.action = action
+            if (target != null) putExtra(HostControlBridge.EXTRA_PACKAGE, target)
         }
         return PendingIntent.getBroadcast(
             context,

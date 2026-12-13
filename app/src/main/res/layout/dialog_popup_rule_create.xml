@@ -14,7 +14,7 @@
         android:id="@+id/create_texts"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@drawable/bg_text_input"
+        android:background="@drawable/bg_host_input"
         android:gravity="top"
         android:hint="@string/popup_rule_create_texts_hint"
         android:inputType="textMultiLine"
@@ -25,7 +25,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
-        android:background="@drawable/bg_text_input"
+        android:background="@drawable/bg_host_input"
         android:hint="@string/popup_rule_create_class_hint"
         android:inputType="text" />
 
@@ -34,7 +34,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
-        android:background="@drawable/bg_text_input"
+        android:background="@drawable/bg_host_input"
         android:hint="@string/popup_rule_create_activity_hint"
         android:inputType="text" />
 </LinearLayout>

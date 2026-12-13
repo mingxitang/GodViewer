@@ -7,7 +7,7 @@ import android.widget.EditText
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import com.godviewer.app.R
-import com.godviewer.app.data.RuleMirror
+import com.godviewer.app.host.mirror.RuleMirrorStore
 import com.godviewer.app.databinding.ActivityPopupSettingsBinding
 import com.godviewer.app.host.prefs.HostPrefs
 import com.godviewer.app.shared.control.HostControlBridge
@@ -65,7 +65,7 @@ class PopupSettingsActivity : HostActivity() {
         )
         binding.popupRulesValue.text = getString(
             R.string.popup_rules_count,
-            RuleMirror.loadDialogRules(this, packageName).size,
+            RuleMirrorStore.loadDialogRules(this, packageName).size,
         )
     }
 
@@ -73,8 +73,8 @@ class PopupSettingsActivity : HostActivity() {
     private fun showWindowDialog() {
         val input = EditText(this).apply {
             inputType = InputType.TYPE_CLASS_NUMBER
-            // 新拟物输入框：凹陷底（随后 setPadding 20dp 覆盖 drawable 内边距）
-            background = getDrawable(R.drawable.bg_text_input)
+            // 圆角输入框（随后 setPadding 20dp 覆盖 drawable 内边距）
+            background = getDrawable(R.drawable.bg_host_input)
             setText(
                 HostPrefs.getPopupWindowSecondsFor(this@PopupSettingsActivity, packageName)
                     .toString(),

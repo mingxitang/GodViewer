@@ -1,10 +1,11 @@
 package com.godviewer.app.target.ui.adapter
 
+import com.godviewer.app.shared.CouiSurface
 import android.text.SpannableString
 import android.view.View
 import android.view.ViewGroup
 import android.widget.BaseAdapter
-import com.godviewer.app.IGNORE_HOOK
+import com.godviewer.app.shared.IGNORE_HOOK
 import com.godviewer.app.R
 import com.godviewer.app.shared.AndroidAppCompat
 import com.godviewer.app.shared.model.DialogRule
@@ -46,7 +47,7 @@ class DialogRuleListAdapter(
         itemView.tag = IGNORE_HOOK
         val binding = LayoutDialogRuleItemBinding.bind(itemView)
         // 注入布局不得引用模块 @drawable/@color（会被目标资源表解析）：卡片底代码注入
-        itemView.background = moduleRes.getDrawable(R.drawable.bg_neu_raised, null)
+        itemView.background = CouiSurface()
 
         val title = rule.title()
         binding.dialogRuleTitle.text = SpannableString(title)

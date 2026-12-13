@@ -62,20 +62,58 @@
                 android:layout_height="wrap_content"
                 android:clipToOutline="true" />
 
-            <Switch
-                android:textSize="16sp"
-                android:text="@string/show_global_layout_bounds"
-                android:id="@+id/show_layout_bounds_switch"
+            <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"/>
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
-            <Switch
-                android:layout_marginTop="10dp"
-                android:textSize="16sp"
-                android:text="@string/force_clickable"
-                android:id="@+id/ignore_empty_vg_switch"
+                <TextView
+                    android:id="@+id/show_layout_bounds_switch_label"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="12dp"
+                    android:layout_weight="1"
+                    android:gravity="center_vertical"
+                    android:textSize="16sp"
+                    android:text="@string/show_global_layout_bounds" />
+
+                <Switch
+                    android:id="@+id/show_layout_bounds_switch"
+                    android:layout_width="44dp"
+                    android:layout_height="24dp"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:paddingStart="0dp"
+                    android:paddingEnd="0dp" />
+            </LinearLayout>
+
+            <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"/>
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:layout_marginTop="10dp">
+
+                <TextView
+                    android:id="@+id/ignore_empty_vg_switch_label"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="12dp"
+                    android:layout_weight="1"
+                    android:gravity="center_vertical"
+                    android:textSize="16sp"
+                    android:text="@string/force_clickable" />
+
+                <Switch
+                    android:id="@+id/ignore_empty_vg_switch"
+                    android:layout_width="44dp"
+                    android:layout_height="24dp"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:paddingStart="0dp"
+                    android:paddingEnd="0dp" />
+            </LinearLayout>
 
             <!-- 父/子控件：一排左右两个等宽按钮（与底部按钮行同栅格，8dp 列距） -->
             <LinearLayout
@@ -139,7 +177,7 @@
                     android:id="@+id/height_title"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_below="@id/width_value"
+                    android:layout_alignTop="@id/height_spinner"
                     android:layout_alignBottom="@id/height_spinner"
                     android:gravity="center"
                     android:text="@string/height"
@@ -150,6 +188,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="42dp"
                     android:layout_below="@id/width_value"
+                    android:layout_marginTop="12dp"
                     android:layout_marginStart="10dp"
                     android:layout_toEndOf="@id/height_title" />
 
@@ -181,12 +220,27 @@
                         android:gravity="center"
                         android:textSize="16sp" />
 
-                    <Switch
-                        android:id="@+id/margin_identical_checkbox"
+                    <TextView
+                        android:id="@+id/margin_identical_checkbox_label"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_alignParentEnd="true"
+                        android:layout_alignTop="@id/margin_identical_checkbox"
+                        android:layout_alignBottom="@id/margin_identical_checkbox"
+                        android:layout_toStartOf="@id/margin_identical_checkbox"
+                        android:layout_marginEnd="12dp"
+                        android:gravity="center"
+                        android:textSize="16sp"
                         android:text="@string/identical" />
+
+                    <Switch
+                        android:id="@+id/margin_identical_checkbox"
+                        android:layout_width="44dp"
+                        android:layout_height="24dp"
+                        android:layout_alignParentEnd="true"
+                        android:minWidth="0dp"
+                        android:minHeight="0dp"
+                        android:paddingStart="0dp"
+                        android:paddingEnd="0dp" />
 
                     <LinearLayout
                         android:id="@+id/margin_inputs"
@@ -247,12 +301,27 @@
                         android:gravity="center"
                         android:textSize="16sp" />
 
-                    <Switch
-                        android:id="@+id/padding_identical_checkbox"
+                    <TextView
+                        android:id="@+id/padding_identical_checkbox_label"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_alignParentEnd="true"
+                        android:layout_alignTop="@id/padding_identical_checkbox"
+                        android:layout_alignBottom="@id/padding_identical_checkbox"
+                        android:layout_toStartOf="@id/padding_identical_checkbox"
+                        android:layout_marginEnd="12dp"
+                        android:gravity="center"
+                        android:textSize="16sp"
                         android:text="@string/identical" />
+
+                    <Switch
+                        android:id="@+id/padding_identical_checkbox"
+                        android:layout_width="44dp"
+                        android:layout_height="24dp"
+                        android:layout_alignParentEnd="true"
+                        android:minWidth="0dp"
+                        android:minHeight="0dp"
+                        android:paddingStart="0dp"
+                        android:paddingEnd="0dp" />
 
                     <LinearLayout
                         android:id="@+id/padding_inputs"

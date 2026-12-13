@@ -26,13 +26,13 @@ class ViewDispatcher private constructor() {
         }
     }
 
-    private fun dispatchInner(view: View): Boolean {
+    private fun dispatchInner(view: View, fromSidebar: Boolean): Boolean {
         for (handler in handlers) {
             if (!handler.support(view)) continue
             val name = handler.javaClass.simpleName
             GvLog.d(TAG, "handler=$name view=${view.javaClass.name}")
             return runCatching {
-                handler.handle(view)
+                handler.handle(view, fromSidebar)
                 true
             }.onFailure {
                 GvLog.e(TAG, "handler failed name=$name view=${view.javaClass.name}", it)
@@ -63,7 +63,9 @@ class ViewDispatcher private constructor() {
         fun getInstance(): ViewDispatcher = sInstance
 
         @JvmStatic
-        fun dispatch(view: View): Boolean {
+        fun dispatch(view: View): Boolean = dispatch(view, fromSidebar = false)
+
+        fun dispatch(view: View, fromSidebar: Boolean): Boolean {
             // 模块自有 UI（系统 Alert 取消等）绝不进入属性编辑
             if (ViewHitUtil.isGodViewerUi(view)) {
                 GvLog.d(TAG, "skip module ui ${view.javaClass.simpleName}")
@@ -71,7 +73,7 @@ class ViewDispatcher private constructor() {
             }
             // 去抖：触摸 hook 与 click wrapper 两条路径同一次点击都可能进来
             val now = android.os.SystemClock.uptimeMillis()
-            if (now - lastDispatchAt < DEDUP_MS) {
+            if (!fromSidebar && now - lastDispatchAt < DEDUP_MS) {
                 GvLog.d(TAG, "skip duplicate dispatch ${view.javaClass.simpleName}")
                 return true
             }
@@ -83,7 +85,7 @@ class ViewDispatcher private constructor() {
             )
             // 选中即蓝框高亮（含父/子重新分发）；弹窗打开期间保持
             val hl = runCatching {
-                SelectedViewHighlight.show(view)
+                SelectedViewHighlight.show(view, fromSidebar)
                 true
             }.onFailure {
                 GvLog.e(TAG, "highlight failed view=${view.javaClass.name}", it)
@@ -92,7 +94,7 @@ class ViewDispatcher private constructor() {
                 GvLog.w(TAG, "highlight not shown, still try dialog")
             }
             val instance = getInstance()
-            val handled = instance.dispatchInner(view)
+            val handled = instance.dispatchInner(view, fromSidebar)
             GvLog.d(TAG, "done handled=$handled highlight=$hl view=${view.javaClass.simpleName}")
             return handled
         }

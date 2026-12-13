@@ -16,11 +16,11 @@ class TextViewDispatchHandler : ViewDispatchHandler {
         return view is TextView
     }
 
-    override fun handle(view: View) {
+    override fun handle(view: View, fromSidebar: Boolean) {
         val textView = view as TextView
         GvLog.d(TAG, "open QuickAttr TextView ${textView.javaClass.name}")
         runCatching {
-            QuickAttrDialog(textView) { TextEditingDialog(textView) }.show()
+            QuickAttrDialog(textView, fromSidebar) { TextEditingDialog(textView) }.show()
         }.onFailure {
             GvLog.e(TAG, "TextViewDispatch failed ${textView.javaClass.name}", it)
         }

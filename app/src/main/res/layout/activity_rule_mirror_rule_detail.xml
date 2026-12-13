@@ -32,7 +32,7 @@
             <FrameLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/bg_neu_raised"
+                android:background="@drawable/bg_host_card"
                 >
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -48,7 +48,7 @@
                             android:id="@+id/detailThumb"
                             android:layout_width="64dp"
                             android:layout_height="64dp"
-                            android:background="@drawable/bg_thumb_frame"
+                            android:background="@drawable/bg_host_thumbnail"
                             android:clipToOutline="true"
                             android:contentDescription="@null"
                             android:scaleType="centerCrop"
@@ -101,7 +101,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:background="@drawable/bg_neu_raised"
+                android:background="@drawable/bg_host_card"
                 >
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -131,7 +131,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:background="@drawable/bg_neu_raised"
+                android:background="@drawable/bg_host_card"
                 >
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -179,13 +179,13 @@
                         android:layout_height="20dp"
                         android:contentDescription="@null"
                         android:src="@drawable/ic_trash_24"
-                        android:tint="#B3261E" />
+                        android:tint="@color/md_theme_light_error" />
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="10dp"
                         android:text="@string/delete_rule"
-                        android:textColor="#B3261E"
+                        android:textColor="@color/md_theme_light_error"
                         android:textSize="15sp"
                         android:textStyle="bold" />
                 </LinearLayout>

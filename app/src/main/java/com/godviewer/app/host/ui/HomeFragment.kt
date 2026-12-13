@@ -1,5 +1,8 @@
 package com.godviewer.app.host.ui
 
+import android.content.res.ColorStateList
+import android.graphics.drawable.RippleDrawable
+import com.godviewer.app.shared.CouiSurface
 import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -15,7 +18,7 @@ import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import com.godviewer.app.BuildConfig
 import com.godviewer.app.R
-import com.godviewer.app.data.RuleMirror
+import com.godviewer.app.host.mirror.RuleMirrorStore
 import com.godviewer.app.host.entry.EntryControlUi
 import com.godviewer.app.host.prefs.HostPrefs
 import com.godviewer.app.shared.GITHUB_PAGE_URL
@@ -77,6 +80,7 @@ class HomeFragment : Fragment() {
         binding.infoDevice.text = buildDeviceLine()
         binding.infoAbi.text = Build.SUPPORTED_ABIS.firstOrNull().orEmpty().ifBlank { "—" }
 
+        styleHomeLinks(binding)
         binding.githubButton.setOnClickListener { openUrl(GITHUB_PAGE_URL) }
         binding.telegramButton.setOnClickListener { openUrl(TELEGRAM_GROUP_URL) }
         binding.donateButton.setOnClickListener {
@@ -138,7 +142,7 @@ class HomeFragment : Fragment() {
     /** 右侧统计卡：镜像应用数 / 规则总数（视图 + 弹窗）/ 累计拦截次数（弹窗 + 控件） */
     private fun refreshStats() {
         val ctx = requireContext()
-        val packages = RuleMirror.listPackages(ctx)
+        val packages = RuleMirrorStore.listPackages(ctx)
         binding.statsApps.text = packages.size.toString()
         binding.statsRules.text = packages.sumOf { it.ruleCount }.toString()
         binding.statsBlocked.text = HostPrefs.totalInterceptCount(ctx).toString()
@@ -263,5 +267,16 @@ class HomeFragment : Fragment() {
 
     companion object {
         private const val TAG = "Home"
+    }
+}
+
+/** Keep each link and its pressed mask concentric with the 24dp COUI card. */
+internal fun styleHomeLinks(binding: FragmentHomeBinding) {
+    val card = binding.linksCard
+    val radius = (24f * card.resources.displayMetrics.density - card.paddingTop).coerceAtLeast(0f)
+    val surface = card.context.getColor(R.color.md_theme_light_primaryContainer)
+    val ripple = ColorStateList.valueOf(card.context.getColor(R.color.home_link_chip_background))
+    listOf(binding.githubButton, binding.telegramButton, binding.donateButton).forEach { button ->
+        button.background = RippleDrawable(ripple, CouiSurface(surface, radius), CouiSurface(-1, radius))
     }
 }
