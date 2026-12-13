@@ -20,14 +20,12 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/nav_settings"
-            android:textColor="@color/home_title_text"
-            android:textSize="28sp"
-            android:textStyle="bold" />
+            style="@style/HostPageTitle" />
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
-            android:background="@drawable/bg_neu_raised"
+            android:background="@drawable/bg_host_card"
             >
             <LinearLayout
                 android:layout_width="match_parent"
@@ -125,12 +123,13 @@
                         android:id="@+id/hideIconSwitch"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:thumb="@drawable/bg_switch_thumb_flat"
+                        android:thumb="@drawable/bg_host_switch_thumb"
                         android:paddingTop="12dp"
                         android:paddingBottom="12dp"
                         android:paddingStart="2dp"
                         android:paddingEnd="2dp"
-                        app:track="@drawable/bg_switch_track_flat"
+                        app:switchMinWidth="44dp"
+                        app:track="@drawable/bg_host_switch_track"
                         app:thumbTint="@null"
                         app:trackTint="@null"
                         app:useMaterialThemeColors="false" />
@@ -141,7 +140,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:background="@drawable/bg_neu_raised"
+            android:background="@drawable/bg_host_card"
             >
             <LinearLayout
                 android:layout_width="match_parent"
@@ -207,12 +206,13 @@
                         android:id="@+id/autoUpdateSwitch"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:thumb="@drawable/bg_switch_thumb_flat"
+                        android:thumb="@drawable/bg_host_switch_thumb"
                         android:paddingTop="12dp"
                         android:paddingBottom="12dp"
                         android:paddingStart="2dp"
                         android:paddingEnd="2dp"
-                        app:track="@drawable/bg_switch_track_flat"
+                        app:switchMinWidth="44dp"
+                        app:track="@drawable/bg_host_switch_track"
                         app:thumbTint="@null"
                         app:trackTint="@null"
                         app:useMaterialThemeColors="false" />
@@ -224,7 +224,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:background="@drawable/bg_neu_raised"
+            android:background="@drawable/bg_host_card"
             >
             <LinearLayout
                 android:layout_width="match_parent"
@@ -292,7 +292,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:background="@drawable/bg_neu_raised"
+            android:background="@drawable/bg_host_card"
             >
             <LinearLayout
                 android:layout_width="match_parent"

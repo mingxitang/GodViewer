@@ -10,10 +10,10 @@ class DefaultViewDispatchHandler : ViewDispatchHandler {
         return true
     }
 
-    override fun handle(view: View) {
+    override fun handle(view: View, fromSidebar: Boolean) {
         GvLog.d(TAG, "open QuickAttr default ${view.javaClass.name}")
         runCatching {
-            QuickAttrDialog(view) { DefaultAttrDialog(view) }.show()
+            QuickAttrDialog(view, fromSidebar) { DefaultAttrDialog(view) }.show()
         }.onFailure {
             GvLog.e(TAG, "DefaultViewDispatch failed ${view.javaClass.name}", it)
         }

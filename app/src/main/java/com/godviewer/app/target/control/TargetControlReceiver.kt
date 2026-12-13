@@ -51,6 +51,7 @@ object TargetControlReceiver {
                     return
                 }
                 when (intent.action) {
+                    HostControlBridge.ACTION_DISABLE_EDIT -> EditMode.setEnabled(false)
                     HostControlBridge.ACTION_ENABLE_EDIT -> {
                         GvLog.i(TAG, "enable edit received")
                         // setEnabled 内部会 refreshActivity / unwrap 或 wrap
@@ -227,6 +228,7 @@ object TargetControlReceiver {
             }
         }
         val filter = IntentFilter().apply {
+            addAction(HostControlBridge.ACTION_DISABLE_EDIT)
             addAction(HostControlBridge.ACTION_ENABLE_EDIT)
             addAction(HostControlBridge.ACTION_UNDO)
             addAction(HostControlBridge.ACTION_MANAGE_RULES)

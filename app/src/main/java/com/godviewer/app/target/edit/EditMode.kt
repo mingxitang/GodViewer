@@ -10,7 +10,7 @@ import com.godviewer.app.target.hook.hookers.ActivityLifecycleHooker
 /**
  * 编辑模式开关（只运行在被注入的目标进程内）。
  *
- * **每次启动默认关闭。** 仅通知栏「开启」后进入编辑；弹窗「退出编辑模式」关闭。
+ * **每次启动默认关闭。** 仅通知栏「开启」后进入编辑；通知栏「关闭」或弹窗「退出编辑模式」关闭。
  *
  * 未开启时模块不得改写目标触摸 / clickable / ListenerInfo
  * （仅勾选 LSPosed 作用域也应可正常使用地图等应用）。
@@ -33,6 +33,8 @@ object EditMode {
         runCatching {
             val changed = enabled != value
             enabled = value
+            ComponentSidebar.syncEditMode()
+            if (!value) SelectedViewHighlight.clear()
             if (!changed && value) {
                 // 状态已开但界面可能已重建/hook 丢失：重新安装并包装当前 Activity
                 GvLog.d(TAG, "re-enable refresh (already on) pkg=${app?.packageName}")
@@ -49,9 +51,6 @@ object EditMode {
                     // 首次开启才安装 dispatchTouchEvent / setOnClickListener / Popup hook
                     runCatching { EditModeTouchInterceptor.installIfNeeded() }
                         .onFailure { GvLog.e(TAG, "install edit hooks failed", it) }
-                } else {
-                    // 退出编辑：去掉选中蓝框，避免残留在目标界面
-                    runCatching { SelectedViewHighlight.clear() }
                 }
                 runCatching {
                     EditModeTouchInterceptor.refreshActivity(

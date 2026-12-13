@@ -23,5 +23,5 @@ interface ViewDispatchHandler {
      *
      * @param view View dispatched
      */
-    fun handle(view: View)
+    fun handle(view: View, fromSidebar: Boolean)
 }

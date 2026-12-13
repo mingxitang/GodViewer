@@ -1,5 +1,6 @@
 package com.godviewer.app.target.ui
 
+import com.godviewer.app.shared.CouiSurface
 import android.app.AlertDialog
 import com.godviewer.app.shared.AndroidAppCompat
 import android.os.Bundle
@@ -65,6 +66,7 @@ abstract class BaseAttrDialog<T : BaseViewAttrData>(protected val itemView: View
      * 点击关闭本页回到上一层，而不是整个编辑链全关。
      */
     var backAction: (() -> Unit)? = null
+    internal var fromSidebar = false
 
     /**
      * This is the basic view attributes holder.
@@ -221,7 +223,7 @@ abstract class BaseAttrDialog<T : BaseViewAttrData>(protected val itemView: View
     }
 
     protected fun renderPreview() {
-        binding.previewImage.background = moduleRes.getDrawable(R.drawable.bg_thumb_frame, null)
+        binding.previewImage.background = CouiSurface(android.graphics.Color.TRANSPARENT, 16f * context.resources.displayMetrics.density)
         val bmp = ViewSnapshot.capture(itemView, maxEdge = 400)
         if (bmp != null) {
             binding.previewImage.setImageBitmap(bmp)
@@ -246,6 +248,7 @@ abstract class BaseAttrDialog<T : BaseViewAttrData>(protected val itemView: View
                 dismissCurrent = { dismiss() },
                 titleRes = R.string.select_children,
                 candidates = children,
+                fromSidebar = fromSidebar,
                 onBack = { show() },
             )
         }
@@ -256,6 +259,7 @@ abstract class BaseAttrDialog<T : BaseViewAttrData>(protected val itemView: View
                 dismissCurrent = { dismiss() },
                 titleRes = R.string.select_parent,
                 candidates = ancestors,
+                fromSidebar = fromSidebar,
                 onBack = { show() },
             )
         }
@@ -343,7 +347,7 @@ abstract class BaseAttrDialog<T : BaseViewAttrData>(protected val itemView: View
         val app = AndroidAppCompat.currentApplication() ?: return
         val showBoundsNow = app.getInjectedField(APP_FIELD_SHOW_BOUNDS, false) ?: false
         binding.showLayoutBoundsSwitch.isChecked = showBoundsNow
-        binding.showLayoutBoundsSwitch.text =
+        binding.showLayoutBoundsSwitchLabel.text =
             SpannableString(moduleRes.getString(R.string.show_global_layout_bounds))
         binding.showLayoutBoundsSwitch.setOnCheckedChangeListener { _, isChecked ->
             app.injectField(APP_FIELD_SHOW_BOUNDS, isChecked)
@@ -353,7 +357,7 @@ abstract class BaseAttrDialog<T : BaseViewAttrData>(protected val itemView: View
 
         val ignoreEmptyVg = app.getInjectedField(APP_FIELD_FORCE_CLICKABLE, false) ?: false
         binding.ignoreEmptyVgSwitch.isChecked = ignoreEmptyVg
-        binding.ignoreEmptyVgSwitch.text =
+        binding.ignoreEmptyVgSwitchLabel.text =
             SpannableString(moduleRes.getString(R.string.force_clickable))
         binding.ignoreEmptyVgSwitch.setOnCheckedChangeListener { _, isChecked ->
             app.injectField(APP_FIELD_FORCE_CLICKABLE, isChecked)

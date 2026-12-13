@@ -26,6 +26,11 @@
         <item name="colorOnSurfaceInverse">@color/md_theme_light_inverseOnSurface</item>
         <item name="colorSurfaceInverse">@color/md_theme_light_inverseSurface</item>
         <item name="colorPrimaryInverse">@color/md_theme_light_primaryInverse</item>
+        <item name="android:windowBackground">@color/home_page_background</item>
+        <item name="android:textColorPrimary">@color/home_title_text</item>
+        <item name="android:textColorSecondary">@color/home_subtitle_text</item>
+        <item name="colorControlHighlight">@color/home_link_chip_background</item>
+        <item name="android:colorControlHighlight">@color/home_link_chip_background</item>
         <item name="android:windowTranslucentStatus">false</item>
         <item name="android:windowDrawsSystemBarBackgrounds">true</item>
         <!-- 全局浅色页面：状态栏与页面同底色，图标强制深色（windowLightStatusBar = API 23 = minSdk） -->
@@ -51,17 +56,24 @@
         <item name="popupTheme">@style/ThemeOverlay.HostPopupMenu</item>
     </style>
 
+    <style name="HostPageTitle">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">28sp</item>
+        <item name="android:textColor">@color/home_title_text</item>
+    </style>
+
     <style name="HostToolbarTitle" parent="TextAppearance.Material3.TitleLarge">
-        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textStyle">normal</item>
         <item name="android:textSize">20sp</item>
     </style>
 
-    <!-- 宿主 AlertDialog：面板与确认框同款（白色 28dp 圆角 + 发丝描边），标题加粗，按钮用主文字色 -->
+    <!-- 宿主 AlertDialog：白色圆角面板，按钮使用主题色 -->
     <style name="ThemeOverlay.Host.AlertDialog" parent="ThemeOverlay.Material3.Dialog.Alert">
         <item name="android:windowBackground">@drawable/bg_dialog_surface</item>
         <item name="android:windowElevation">0dp</item>
         <item name="android:colorBackground">@color/md_theme_light_surface</item>
-        <item name="colorPrimary">@color/home_title_text</item>
+        <item name="colorPrimary">@color/home_accent</item>
         <item name="android:textColorPrimary">@color/home_title_text</item>
         <item name="android:textColorSecondary">@color/home_subtitle_text</item>
         <item name="buttonBarButtonStyle">@style/Widget.Host.DialogButton</item>
@@ -71,13 +83,14 @@
     </style>
 
     <style name="Widget.Host.DialogButton" parent="Widget.Material3.Button.TextButton.Dialog">
-        <item name="android:textColor">@color/home_title_text</item>
-        <item name="android:textStyle">bold</item>
-        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/home_accent</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textSize">16sp</item>
         <item name="android:minHeight">48dp</item>
     </style>
 
-    <!-- 溢出菜单（三个点）：白色圆角面板 + 发丝描边，贴在标题栏下方，不盖住页面标题。
+    <!-- 溢出菜单（三个点）：白色圆角面板，贴在标题栏下方，不盖住页面标题。
          Material3 主题里溢出按钮读的是 actionOverflowMenuStyle（不是 popupMenuStyle），两个都接上 -->
     <style name="Widget.Host.PopupMenu" parent="Widget.AppCompat.PopupMenu">
         <item name="android:popupBackground">@drawable/bg_menu_popup</item>

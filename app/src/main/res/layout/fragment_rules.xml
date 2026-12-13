@@ -15,9 +15,7 @@
         android:paddingTop="48dp"
         android:paddingEnd="24dp"
         android:text="@string/nav_rules"
-        android:textColor="@color/home_title_text"
-        android:textSize="28sp"
-        android:textStyle="bold" />
+        style="@style/HostPageTitle" />
 
     <TextView
         android:layout_width="match_parent"

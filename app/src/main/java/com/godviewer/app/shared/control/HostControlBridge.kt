@@ -24,6 +24,7 @@ object HostControlBridge {
 
     const val ACTION_TARGET_FOREGROUND =
         "${BuildConfig.PACKAGE_NAME}.ACTION_TARGET_FOREGROUND"
+    const val ACTION_DISABLE_EDIT = "${BuildConfig.PACKAGE_NAME}.ACTION_DISABLE_EDIT"
     const val ACTION_ENABLE_EDIT =
         "${BuildConfig.PACKAGE_NAME}.ACTION_ENABLE_EDIT"
     const val ACTION_UNDO =

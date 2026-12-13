@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SwitchCompat adds horizontal track padding to the thumb offset; the vertical insets keep the
+     18dp knob centred inside the 24dp host track. Injected dialogs use bg_coui_switch instead. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_enabled="false">
+        <layer-list>
+            <item android:top="3dp" android:bottom="3dp">
+                <shape android:shape="oval">
+                    <size android:width="18dp" android:height="18dp" />
+                    <solid android:color="@color/host_switch_disabled_thumb" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+    <item>
+        <layer-list>
+            <item android:top="3dp" android:bottom="3dp">
+                <shape android:shape="oval">
+                    <size android:width="18dp" android:height="18dp" />
+                    <solid android:color="@color/home_activated_on_card" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+</selector>

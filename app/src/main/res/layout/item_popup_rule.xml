@@ -8,7 +8,7 @@
     android:clickable="true"
     android:focusable="true"
     android:foreground="?attr/selectableItemBackground"
-    android:background="@drawable/bg_neu_raised"
+    android:background="@drawable/bg_host_card"
     >
     <LinearLayout
         android:layout_width="match_parent"

@@ -147,7 +147,7 @@ internal object AttrDialogFormBinder {
         binding.marginTop.setText(SpannableString(margin.topMargin.dp().toString()))
         binding.marginBottom.setText(SpannableString(margin.bottomMargin.dp().toString()))
         binding.marginRight.setText(SpannableString(margin.rightMargin.dp().toString()))
-        binding.marginIdenticalCheckbox.text =
+        binding.marginIdenticalCheckboxLabel.text =
             SpannableString(moduleRes.getString(R.string.identical))
 
         for (child in binding.marginInputs.children) {
@@ -166,7 +166,7 @@ internal object AttrDialogFormBinder {
         binding.paddingTop.setText(SpannableString(itemView.paddingTop.dp().toString()))
         binding.paddingBottom.setText(SpannableString(itemView.paddingBottom.dp().toString()))
         binding.paddingRight.setText(SpannableString(itemView.paddingRight.dp().toString()))
-        binding.paddingIdenticalCheckbox.text =
+        binding.paddingIdenticalCheckboxLabel.text =
             SpannableString(moduleRes.getString(R.string.identical))
 
         for (child in binding.paddingInputs.children) {

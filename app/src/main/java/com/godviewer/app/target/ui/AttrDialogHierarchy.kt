@@ -52,6 +52,7 @@ internal object AttrDialogHierarchy {
         dismissCurrent: () -> Unit,
         titleRes: Int,
         candidates: List<View>,
+        fromSidebar: Boolean = false,
         onBack: () -> Unit = {},
     ) {
         if (candidates.isEmpty()) {
@@ -79,7 +80,7 @@ internal object AttrDialogHierarchy {
                         d.dismiss()
                         val selected = candidates.getOrNull(which) ?: return@setAdapter
                         if (ViewHitUtil.isGodViewerUi(selected)) return@setAdapter
-                        ViewDispatcher.dispatch(selected)
+                        ViewDispatcher.dispatch(selected, fromSidebar)
                     }
                     .setNegativeButton(moduleRes.getString(R.string.back)) { d, _ ->
                         d.dismiss()

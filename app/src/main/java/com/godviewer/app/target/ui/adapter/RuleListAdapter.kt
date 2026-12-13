@@ -1,5 +1,6 @@
 package com.godviewer.app.target.ui.adapter
 
+import com.godviewer.app.shared.CouiSurface
 import android.app.Activity
 import com.godviewer.app.shared.AndroidAppCompat
 import android.text.SpannableString
@@ -63,8 +64,8 @@ class RuleListAdapter(
         val binding = LayoutRuleItemBinding.bind(itemView)
         // 注入布局不得引用模块 @drawable/@color（会被目标资源表解析）：
         // 卡片底与缩略图框改代码注入，文字色由 normalizeTree + 副标题回填覆盖
-        itemView.background = moduleRes.getDrawable(R.drawable.bg_neu_raised, null)
-        binding.ruleThumb.background = moduleRes.getDrawable(R.drawable.bg_thumb_frame, null)
+        itemView.background = CouiSurface()
+        binding.ruleThumb.background = CouiSurface(android.graphics.Color.TRANSPARENT, 16f * itemView.resources.displayMetrics.density)
 
         val hidden = rule.changedVisibility && rule.modified.visibility == GONE
         val prefix = if (hidden) moduleRes.getString(R.string.hidden_status) + " · " else ""

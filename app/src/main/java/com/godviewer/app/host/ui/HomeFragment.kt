@@ -1,5 +1,8 @@
 package com.godviewer.app.host.ui
 
+import android.content.res.ColorStateList
+import android.graphics.drawable.RippleDrawable
+import com.godviewer.app.shared.CouiSurface
 import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -77,6 +80,7 @@ class HomeFragment : Fragment() {
         binding.infoDevice.text = buildDeviceLine()
         binding.infoAbi.text = Build.SUPPORTED_ABIS.firstOrNull().orEmpty().ifBlank { "—" }
 
+        styleHomeLinks(binding)
         binding.githubButton.setOnClickListener { openUrl(GITHUB_PAGE_URL) }
         binding.telegramButton.setOnClickListener { openUrl(TELEGRAM_GROUP_URL) }
         binding.donateButton.setOnClickListener {
@@ -263,5 +267,16 @@ class HomeFragment : Fragment() {
 
     companion object {
         private const val TAG = "Home"
+    }
+}
+
+/** Keep each link and its pressed mask concentric with the 24dp COUI card. */
+internal fun styleHomeLinks(binding: FragmentHomeBinding) {
+    val card = binding.linksCard
+    val radius = (24f * card.resources.displayMetrics.density - card.paddingTop).coerceAtLeast(0f)
+    val surface = card.context.getColor(R.color.md_theme_light_primaryContainer)
+    val ripple = ColorStateList.valueOf(card.context.getColor(R.color.home_link_chip_background))
+    listOf(binding.githubButton, binding.telegramButton, binding.donateButton).forEach { button ->
+        button.background = RippleDrawable(ripple, CouiSurface(surface, radius), CouiSurface(-1, radius))
     }
 }

@@ -132,6 +132,10 @@ object EditModeTouchInterceptor {
         val slop = ViewConfiguration.get(activity).scaledTouchSlop
         when (event.actionMasked) {
             MotionEvent.ACTION_DOWN -> {
+                if (ComponentSidebar.contains(activity, event.rawX, event.rawY)) {
+                    downByActivity.remove(activity)
+                    return false
+                }
                 downByActivity[activity] = DownState(
                     downTime = event.eventTime,
                     rawX = event.rawX,

@@ -10,8 +10,7 @@ import com.godviewer.app.target.hook.ModuleRes.moduleRes
  */
 internal object ModuleDialogPalette {
     val dialogBg get() = color(R.color.home_page_background)
-    /** 弹窗面板约 90% 不透明，略透出目标应用界面 */
-    val dialogPanelBg get() = withAlpha(dialogBg, alpha = 0.90f)
+    val dialogPanelBg get() = color(R.color.home_card_background)
     val dialogText get() = color(R.color.home_title_text)
     val dialogHint get() = color(R.color.home_subtitle_text)
     val dialogButtonBg get() = color(R.color.home_card_background)

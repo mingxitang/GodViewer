@@ -1,7 +1,9 @@
 package com.godviewer.app.target.edit
 
 import android.app.Activity
+import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
+import com.godviewer.app.shared.CouiSurface
 import android.os.Build
 import android.util.TypedValue
 import android.view.View
@@ -35,7 +37,9 @@ object SelectedViewHighlight {
     private var layoutListener: View.OnLayoutChangeListener? = null
     private var preDrawListener: ViewTreeObserver.OnPreDrawListener? = null
 
-    fun show(target: View) {
+    private var sidebarPreview = false
+
+    fun show(target: View, fromSidebar: Boolean = false) {
         runCatching {
             if (!EditMode.isEnabled()) {
                 clearInternal()
@@ -51,17 +55,19 @@ object SelectedViewHighlight {
             }
             // 同一目标已在显示则只刷新位置
             if (targetRef?.get() === target && overlayRef?.get()?.parent === decor) {
+                sidebarPreview = fromSidebar
                 updateOverlayBounds()
                 return
             }
             clearInternal()
+            sidebarPreview = fromSidebar
             val overlay = View(decor.context).apply {
                 tag = IGNORE_HOOK
                 isClickable = false
                 isFocusable = false
                 isFocusableInTouchMode = false
                 importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
-                background = buildHighlightDrawable(this)
+                background = buildHighlightDrawable(target)
             }
             val lp = ViewGroup.LayoutParams(
                 target.width.coerceAtLeast(1),
@@ -116,6 +122,7 @@ object SelectedViewHighlight {
     }
 
     private fun clearInternal() {
+        sidebarPreview = false
         detachTracking()
         val overlay = overlayRef?.get()
         val parent = overlay?.parent as? ViewGroup
@@ -166,6 +173,8 @@ object SelectedViewHighlight {
         preDrawListener = null
     }
 
+    private val visibleRect = android.graphics.Rect()
+
     private fun updateOverlayBounds() {
         val target = targetRef?.get() ?: run {
             clearInternal()
@@ -181,7 +190,7 @@ object SelectedViewHighlight {
         }
         // 目标被隐藏（GONE/INVISIBLE）后高亮立即失效：
         // GONE 的 View 坐标停留在最后布局值，兄弟控件顶上来会让蓝框盖住别的控件
-        if (target.visibility != View.VISIBLE) {
+        if (!target.isShown || target.alpha <= 0.01f || (sidebarPreview && !target.getGlobalVisibleRect(visibleRect))) {
             GvLog.d(TAG, "target not visible, clear highlight")
             clearInternal()
             return
@@ -222,23 +231,28 @@ object SelectedViewHighlight {
         if (overlay.y != ny) overlay.y = ny
     }
 
-    private fun buildHighlightDrawable(host: View): GradientDrawable {
+    private fun buildHighlightDrawable(host: View): Drawable {
         val metrics = host.resources.displayMetrics
         val strokePx = TypedValue.applyDimension(
             TypedValue.COMPLEX_UNIT_DIP,
             STROKE_DP,
             metrics,
         ).toInt().coerceAtLeast(2)
-        val cornerPx = TypedValue.applyDimension(
-            TypedValue.COMPLEX_UNIT_DIP,
-            CORNER_DP,
-            metrics,
-        )
+        val fill = colorOr(R.color.edit_selection_fill, FALLBACK_FILL)
+        val stroke = colorOr(R.color.edit_selection_stroke, FALLBACK_STROKE)
+        (host.background as? CouiSurface)?.let { return it.highlight(fill, stroke, strokePx) }
+        val radius = if (Build.VERSION.SDK_INT >= 24) runCatching {
+            val outline = android.graphics.Outline()
+            host.outlineProvider?.getOutline(host, outline)
+            outline.radius.takeIf { it > 0f }
+                ?: (host.background as? GradientDrawable)?.cornerRadius?.takeIf { it > 0f }
+        }.getOrNull() else null
         return GradientDrawable().apply {
             shape = GradientDrawable.RECTANGLE
-            setColor(colorOr(R.color.edit_selection_fill, FALLBACK_FILL))
-            setStroke(strokePx, colorOr(R.color.edit_selection_stroke, FALLBACK_STROKE))
-            cornerRadius = cornerPx
+            setColor(fill)
+            setStroke(strokePx, stroke)
+            cornerRadius = radius?.let { (it - strokePx / 2f).coerceAtLeast(0f) }
+                ?: CORNER_DP * metrics.density
         }
     }
 

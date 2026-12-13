@@ -139,6 +139,7 @@
     <string name="edit_mode_disabled_toast">Edit mode disabled</string>
     <string name="edit_mode_on">Enabled</string>
     <string name="edit_mode_off">Disabled</string>
+    <string name="edit_mode_disable">Disable</string>
     <string name="edit_mode_enable">Enable</string>
     <string name="reset">Reset Rule</string>
     <string name="undo">Undo</string>
@@ -319,4 +320,12 @@
     <string name="flutter_action_tap">Tap it</string>
     <string name="repeatable_applied_toast">Rule applies to every matching item in this list</string>
     <string name="view_rule_unavailable">This view was detached or belongs to an unsupported window. No rule was saved.</string>
+    <string name="sidebar_components">Components</string>
+    <string name="sidebar_previous">Previous component</string>
+    <string name="sidebar_next">Next component</string>
+    <string name="sidebar_select">Select</string>
+    <string name="sidebar_switch">Switch sides</string>
+    <string name="sidebar_empty_undo">Nothing to undo</string>
+    <string name="sidebar_empty">No visible component</string>
+    <string name="sidebar_changed">Component changed. Select again.</string>
 </resources>

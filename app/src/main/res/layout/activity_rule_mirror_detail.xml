@@ -62,14 +62,14 @@
         </LinearLayout>
     </LinearLayout>
 
-    <!-- 本体通知（每应用）：包在新拟物卡片里，与下方弹窗设置入口同语言 -->
+    <!-- 本体通知（每应用）：包在白色卡片里，与下方弹窗设置入口同语言 -->
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginStart="12dp"
         android:layout_marginTop="4dp"
         android:layout_marginEnd="12dp"
-        android:background="@drawable/bg_neu_raised">
+        android:background="@drawable/bg_host_card">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -110,12 +110,13 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
-            android:thumb="@drawable/bg_switch_thumb_flat"
+            android:thumb="@drawable/bg_host_switch_thumb"
             android:paddingTop="12dp"
             android:paddingBottom="12dp"
             android:paddingStart="2dp"
             android:paddingEnd="2dp"
-            app:track="@drawable/bg_switch_track_flat"
+            app:switchMinWidth="44dp"
+            app:track="@drawable/bg_host_switch_track"
             app:thumbTint="@null"
             app:trackTint="@null"
             app:useMaterialThemeColors="false" />
@@ -131,7 +132,7 @@
         android:layout_marginTop="8dp"
         android:layout_marginEnd="12dp"
         android:layout_marginBottom="4dp"
-        android:background="@drawable/bg_neu_raised"
+        android:background="@drawable/bg_host_card"
         android:clickable="true"
         android:focusable="true"
         android:foreground="?attr/selectableItemBackground"

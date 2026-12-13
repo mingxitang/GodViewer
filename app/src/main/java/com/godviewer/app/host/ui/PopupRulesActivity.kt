@@ -196,8 +196,8 @@ class PopupRulesActivity : HostActivity() {
 
     private fun showEdit(rule: DialogRule) {
         val input = EditText(this).apply {
-            // 新拟物输入框：凹陷底（随后 setPadding 20dp 覆盖 drawable 内边距）
-            background = getDrawable(R.drawable.bg_text_input)
+            // 圆角输入框（随后 setPadding 20dp 覆盖 drawable 内边距）
+            background = getDrawable(R.drawable.bg_host_input)
             setText(rule.texts.joinToString("\n"))
             minLines = 4
             gravity = Gravity.TOP

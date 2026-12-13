@@ -16,11 +16,11 @@ class ImageViewDispatchHandler : ViewDispatchHandler {
         return view is ImageView
     }
 
-    override fun handle(view: View) {
+    override fun handle(view: View, fromSidebar: Boolean) {
         val imageView = view as ImageView
         GvLog.d(TAG, "open QuickAttr ImageView ${imageView.javaClass.name}")
         runCatching {
-            QuickAttrDialog(imageView) { ImageViewAttrDialog(imageView) }.show()
+            QuickAttrDialog(imageView, fromSidebar) { ImageViewAttrDialog(imageView) }.show()
         }.onFailure {
             GvLog.e(TAG, "ImageViewDispatch failed ${imageView.javaClass.name}", it)
         }

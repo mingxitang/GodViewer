@@ -1,5 +1,6 @@
 package com.godviewer.app.target.dialog
 
+import com.godviewer.app.shared.CouiSurface
 import android.util.TypedValue
 import android.view.View
 import android.view.ViewGroup
@@ -14,8 +15,6 @@ import com.godviewer.app.target.hook.ModuleRes.moduleRes
 
 /**
  * 注入弹窗控件强制宿主色板，避免目标主题浅字/透明字叠在浅底上看不见。
- * 新拟物：输入框 = 凹陷（默认深/聚焦浅），中性按钮 = 默认凸起、按下凹陷；
- * 危险/主色按钮 = 强调色实底 + 同款 2dp 渐变环（与卡片/开关边一致）。
  */
 internal object ModuleDialogStyler {
 
@@ -25,7 +24,7 @@ internal object ModuleDialogStyler {
             // CheckBox 继承 Button，必须先于 is Button 分支拦截：
             // 勾选框只保留系统方框本身，去掉主题/色板注入的背景卡片与按钮内边距
             is CheckBox -> styleCheckBox(root)
-            // Switch 继承 Button/TextView，必须先拦下：换成应用同款 shadcn 开关
+            // Switch 继承 Button/TextView，必须先拦下：换成应用同款 COUI 开关
             // （灰关/蓝开轨道 + 白圆钮），否则会被 Button 分支画成中性按钮
             is Switch -> styleSwitch(root)
             is Spinner -> styleSpinner(root)
@@ -42,20 +41,27 @@ internal object ModuleDialogStyler {
     private fun styleCheckBox(checkBox: CheckBox) {
         checkBox.backgroundTintList = null
         checkBox.background = null
+        checkBox.buttonTintList = android.content.res.ColorStateList(
+            arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()),
+            intArrayOf(ModuleDialogPalette.dialogPrimaryBg, ModuleDialogPalette.dialogHint),
+        )
         checkBox.setTextColor(ModuleDialogPalette.dialogText)
     }
 
     /**
-     * 应用同款 shadcn 开关：44×24 轨道（关灰/开蓝，selector 自带状态）+
-     * 20dp 白圆钮。先清掉目标主题注入的 thumb/track tint，否则会被 SRC_IN 重染。
-     * 框架 Switch 按 drawable 固有尺寸画钮（不像 SwitchCompat 拉满帧高），无需垫 padding。
+     * COUI 44×24 轨道 + 18dp 白钮。Framework Switch stretches a track to its
+     * full width, so layouts give it an exact 44×24dp box and a separate label;
+     * the intrinsic track/thumb then never cover the text.
      */
     private fun styleSwitch(sw: Switch) {
         sw.backgroundTintList = null
         sw.thumbTintList = null
         sw.trackTintList = null
-        sw.thumbDrawable = moduleRes.getDrawable(R.drawable.bg_switch_thumb_flat, null)
-        sw.trackDrawable = moduleRes.getDrawable(R.drawable.bg_switch_track_flat, null)
+        // The framework scales thumb/track separately; one exact 44x24dp state drawable keeps
+        // the 18dp knob inset 3dp inside the pill in every state.
+        sw.thumbDrawable = null
+        sw.trackDrawable = null
+        sw.background = moduleRes.getDrawable(R.drawable.bg_coui_switch, null)
         sw.setTextColor(ModuleDialogPalette.dialogText)
     }
 
@@ -67,13 +73,8 @@ internal object ModuleDialogStyler {
         val metrics = editText.resources.displayMetrics
         val hPad = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 12f, metrics).toInt()
         val vPad = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 10f, metrics).toInt()
-        // 新拟物输入框：默认深凹陷 / 聚焦浅凹陷（bg_text_input 状态选择器）；
-        // margin/padding 四向并排的输入框换 2dp 细环变体，四框挨着不显边框厚
-        editText.background = moduleRes.getDrawable(
-            if (editText.id in COMPACT_INPUT_IDS) R.drawable.bg_text_input_compact
-            else R.drawable.bg_text_input,
-            null,
-        )
+        editText.background = moduleRes.getDrawable(R.drawable.bg_host_input, null)
+        editText.clipToOutline = true
         editText.setTextColor(ModuleDialogPalette.dialogText)
         editText.setHintTextColor(ModuleDialogPalette.dialogHint)
         editText.setPadding(hPad, vPad, hPad, vPad)
@@ -88,12 +89,12 @@ internal object ModuleDialogStyler {
         val danger = looksDanger(label)
         val primary = !danger && looksPrimary(label)
         val metrics = button.resources.displayMetrics
-        // 中性按钮 = 新拟物凸起、按下凹陷；危险/主色 = 强调色实底 + 同款 2dp 渐变环
-        button.background = when {
-            danger -> moduleRes.getDrawable(R.drawable.bg_button_danger, null)
-            primary -> moduleRes.getDrawable(R.drawable.bg_button_primary, null)
-            else -> moduleRes.getDrawable(R.drawable.bg_neu_button, null)
-        }
+        // COUI 胶囊按钮由模块资源提供按压反馈
+        button.background = CouiSurface.button(when {
+            danger -> ModuleDialogPalette.dialogDangerBg
+            primary -> ModuleDialogPalette.dialogPrimaryBg
+            else -> ModuleDialogPalette.dialogInputBg
+        })
         button.setTextColor(
             when {
                 danger -> ModuleDialogPalette.dialogDangerText
@@ -113,12 +114,12 @@ internal object ModuleDialogStyler {
         button.stateListAnimator = null
     }
 
-    /** 下拉选择（宽/高模式等）：与输入框同语言的凹陷+chevron 底；目标主题的
+    /** 下拉选择（宽/高模式等）：与输入框同语言的圆角底和箭头 底；目标主题的
      *  backgroundTint 先清掉（残留 tint 会 SRC_IN 染到新底上），选中项文字色在
      *  布局后统一刷一次（ArrayAdapter 复用该 TextView，后续换选不回退）。 */
     private fun styleSpinner(spinner: Spinner) {
         spinner.backgroundTintList = null
-        spinner.background = moduleRes.getDrawable(R.drawable.bg_spinner, null)
+        spinner.background = moduleRes.getDrawable(R.drawable.bg_host_spinner, null)
         spinner.post {
             for (i in 0 until spinner.childCount) {
                 (spinner.getChildAt(i) as? TextView)
@@ -126,12 +127,6 @@ internal object ModuleDialogStyler {
             }
         }
     }
-
-    /** margin/padding 四向并排输入框：细环 + 行内留缝（布局侧 4dp），避免边框相接 */
-    private val COMPACT_INPUT_IDS = setOf(
-        R.id.margin_left, R.id.margin_top, R.id.margin_right, R.id.margin_bottom,
-        R.id.padding_left, R.id.padding_top, R.id.padding_right, R.id.padding_bottom,
-    )
 
     private fun looksPrimary(label: String): Boolean {
         val t = label.lowercase()

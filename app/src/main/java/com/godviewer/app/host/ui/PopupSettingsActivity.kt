@@ -73,8 +73,8 @@ class PopupSettingsActivity : HostActivity() {
     private fun showWindowDialog() {
         val input = EditText(this).apply {
             inputType = InputType.TYPE_CLASS_NUMBER
-            // 新拟物输入框：凹陷底（随后 setPadding 20dp 覆盖 drawable 内边距）
-            background = getDrawable(R.drawable.bg_text_input)
+            // 圆角输入框（随后 setPadding 20dp 覆盖 drawable 内边距）
+            background = getDrawable(R.drawable.bg_host_input)
             setText(
                 HostPrefs.getPopupWindowSecondsFor(this@PopupSettingsActivity, packageName)
                     .toString(),

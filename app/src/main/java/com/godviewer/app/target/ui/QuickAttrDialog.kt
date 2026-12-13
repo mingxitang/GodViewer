@@ -1,5 +1,6 @@
 package com.godviewer.app.target.ui
 
+import com.godviewer.app.shared.CouiSurface
 import android.app.AlertDialog
 import android.os.Bundle
 import android.os.Handler
@@ -22,7 +23,7 @@ import com.godviewer.app.target.hook.ModuleRes.moduleRes
 import com.godviewer.app.target.rule.ViewRuleManager
 
 /**
- * 精简编辑弹窗：展示元素预览，并可直接隐藏、选父控件或进入高级编辑。
+ * 精简编辑弹窗：展示元素预览，并可直接隐藏或进入高级编辑。
  *
  * 点击"高级"后通过 [editorFactory] 进入完整的 [BaseAttrDialog] 编辑界面
  * （尺寸/边距/内边距/父控件/子控件/全局开关等都在那边）。
@@ -31,6 +32,7 @@ import com.godviewer.app.target.rule.ViewRuleManager
  */
 class QuickAttrDialog(
     private val itemView: View,
+    private val fromSidebar: Boolean,
     private val editorFactory: () -> BaseAttrDialog<*>
 ) : AlertDialog(ModuleDialogUi.dialogContext(itemView)) {
 
@@ -43,7 +45,7 @@ class QuickAttrDialog(
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
-        binding.previewImage.background = moduleRes.getDrawable(R.drawable.bg_thumb_frame, null)
+        binding.previewImage.background = CouiSurface(android.graphics.Color.TRANSPARENT, 16f * context.resources.displayMetrics.density)
         setupText()
         setupButtons()
         // 返回键 / 点外部关闭都会走到 cancel()：与按钮各留一条痕迹，
@@ -97,7 +99,6 @@ class QuickAttrDialog(
         binding.undoButton.text = SpannableString(moduleRes.getText(R.string.undo))
         binding.hideButton.text = SpannableString(moduleRes.getText(R.string.hide))
         binding.advancedButton.text = SpannableString(moduleRes.getText(R.string.advanced))
-        binding.selectParentButton.text = moduleRes.getText(R.string.select_parent)
         binding.cancelButton.text = SpannableString(moduleRes.getText(R.string.cancel))
         binding.exitEditModeButton.text =
             SpannableString(moduleRes.getText(R.string.exit_edit_mode))
@@ -125,7 +126,7 @@ class QuickAttrDialog(
         }
         binding.advancedButton.setOnClickListener {
             GvLog.d(TAG, "open advanced editor view=${itemView.javaClass.name}")
-            val next = editorFactory()
+            val next = editorFactory().also { it.fromSidebar = fromSidebar }
             // 高级页标题栏的返回箭头回本精简页：持实例，返回时重新 show
             next.backAction = { show() }
             // 先关精简弹窗，再下一帧打开高级页，避免 window token 冲突导致空白/闪退
@@ -134,15 +135,6 @@ class QuickAttrDialog(
                 runCatching { next.show() }
                     .onFailure { GvLog.e(TAG, "open advanced editor failed", it) }
             }
-        }
-        binding.selectParentButton.setOnClickListener {
-            AttrDialogHierarchy.openPicker(
-                anchor = itemView,
-                dismissCurrent = { dismiss() },
-                titleRes = R.string.select_parent,
-                candidates = AttrDialogHierarchy.findAncestors(itemView),
-                onBack = { show() },
-            )
         }
         binding.hideButton.setOnClickListener {
             hideAndDismiss()
