@@ -10,7 +10,7 @@ import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
-import com.godviewer.app.IGNORE_HOOK
+import com.godviewer.app.shared.IGNORE_HOOK
 import com.godviewer.app.R
 import com.godviewer.app.shared.GvLog
 import com.godviewer.app.target.dialog.ModuleDialogPalette

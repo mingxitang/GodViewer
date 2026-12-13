@@ -9,7 +9,7 @@ import com.itos.coui.CouiSliderDefaults
 import android.view.HapticFeedbackConstants
 import android.view.MotionEvent
 import android.view.View
-import com.godviewer.app.IGNORE_HOOK
+import com.godviewer.app.shared.IGNORE_HOOK
 import com.godviewer.app.R
 import com.godviewer.app.shared.GvLog
 import com.godviewer.app.target.hook.ModuleRes.moduleRes

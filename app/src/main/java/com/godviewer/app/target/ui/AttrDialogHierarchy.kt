@@ -54,15 +54,18 @@ internal object AttrDialogHierarchy {
         candidates: List<View>,
         fromSidebar: Boolean = false,
         onBack: () -> Unit = {},
+        onSelected: ((View) -> Unit)? = null,
     ) {
         if (candidates.isEmpty()) {
             // 静默 return 会让按钮看起来「点了没反应」：给明确提示
             GvLog.i(TAG, "open picker skip: empty title=$titleRes")
-            Toast.makeText(
-                anchor.context,
-                moduleRes.getString(R.string.picker_empty),
-                Toast.LENGTH_SHORT,
-            ).show()
+            runCatching {
+                Toast.makeText(
+                    anchor.context,
+                    moduleRes.getString(R.string.picker_empty),
+                    Toast.LENGTH_SHORT,
+                ).show()
+            }.onFailure { GvLog.w(TAG, "picker empty toast failed", it) }
             return
         }
         GvLog.i(TAG, "open picker begin n=${candidates.size} title=$titleRes")
@@ -80,7 +83,11 @@ internal object AttrDialogHierarchy {
                         d.dismiss()
                         val selected = candidates.getOrNull(which) ?: return@setAdapter
                         if (ViewHitUtil.isGodViewerUi(selected)) return@setAdapter
-                        ViewDispatcher.dispatch(selected, fromSidebar)
+                        if (onSelected != null) {
+                            Handler(Looper.getMainLooper()).post { onSelected(selected) }
+                        } else {
+                            ViewDispatcher.dispatch(selected, fromSidebar)
+                        }
                     }
                     .setNegativeButton(moduleRes.getString(R.string.back)) { d, _ ->
                         d.dismiss()
