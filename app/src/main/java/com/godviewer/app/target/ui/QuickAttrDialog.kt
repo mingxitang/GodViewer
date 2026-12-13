@@ -28,10 +28,10 @@ import com.godviewer.app.target.hook.ModuleRes.moduleRes
 import com.godviewer.app.target.rule.ViewRuleManager
 
 /**
- * 精简编辑弹窗：展示元素名称、预览图、子控件快速切换和 隐藏/高级/取消。
+ * 精简编辑弹窗：展示元素名称、预览图、父/子控件快速切换和 隐藏/高级/取消。
  *
- * 支持一键回退到刚才选过的子控件或选择直接子控件，同步更新预览图与高亮框；
- * 父控件只在高级页提供。点击"高级"后进入对应当前选中控件的完整 [BaseAttrDialog] 编辑界面。
+ * 支持在弹窗内直接逐级切换到直接父控件，或一键回退到刚才选过的子控件 / 选择直接子控件，
+ * 同步更新预览图与高亮框；点击"高级"后进入对应当前选中控件的完整 [BaseAttrDialog] 编辑界面。
  *
  * 使用 [ModuleDialogUi] 隔离目标应用主题。
  */
@@ -106,6 +106,7 @@ class QuickAttrDialog(
     }
 
     private fun setupText() {
+        binding.parentButton.text = SpannableString(moduleRes.getText(R.string.parent))
         binding.childrenButton.text = SpannableString(moduleRes.getText(R.string.children))
         binding.undoButton.text = SpannableString(moduleRes.getText(R.string.undo))
         binding.hideButton.text = SpannableString(moduleRes.getText(R.string.hide))
@@ -116,6 +117,12 @@ class QuickAttrDialog(
     }
 
     private fun setupButtons() {
+        binding.parentButton.setOnClickListener {
+            val parent = directParentOf(currentView) ?: return@setOnClickListener
+            GvLog.d(TAG, "quick parent -> ${parent.javaClass.name}")
+            childHistory.addLast(currentView)
+            selectView(parent)
+        }
         binding.childrenButton.setOnClickListener {
             // 优先回退刚才点「父控件」上移前的子控件
             val previous = popValidHistoryChild()
@@ -186,6 +193,11 @@ class QuickAttrDialog(
         }
     }
 
+    private fun directParentOf(view: View): ViewGroup? {
+        val parent = view.parent as? ViewGroup ?: return null
+        return parent.takeUnless { ViewHitUtil.isGodViewerUi(it) }
+    }
+
     private fun popValidHistoryChild(): View? {
         while (childHistory.isNotEmpty()) {
             val candidate = childHistory.removeLast()
@@ -210,7 +222,10 @@ class QuickAttrDialog(
     private fun refreshViewState() {
         setTitle(currentView::class.java.name)
         renderPreview()
+        val hasParent = directParentOf(currentView) != null
         val hasChild = hasValidHistoryChild() || AttrDialogHierarchy.findChildren(currentView).isNotEmpty()
+        binding.parentButton.isEnabled = hasParent
+        binding.parentButton.alpha = if (hasParent) 1f else 0.45f
         binding.childrenButton.isEnabled = hasChild
         binding.childrenButton.alpha = if (hasChild) 1f else 0.45f
     }

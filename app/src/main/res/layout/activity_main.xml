@@ -14,17 +14,6 @@
             android:id="@+id/fragmentContainer"
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
-
-        <ImageView
-            android:id="@+id/globalWatermark"
-            android:layout_width="440dp"
-            android:layout_height="440dp"
-            android:layout_gravity="center_horizontal|bottom"
-            android:alpha="0.05"
-            android:contentDescription="@null"
-            android:importantForAccessibility="no"
-            android:scaleType="fitCenter"
-            android:src="@drawable/ic_launcher_foreground" />
     </com.godviewer.app.host.ui.ContentFirstFrameLayout>
 
     <!-- navHighlight 是全局选中底片，切 Tab 时平移到目标按钮下方。 -->
